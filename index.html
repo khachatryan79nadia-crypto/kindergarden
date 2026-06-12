@@ -1,1 +1,466 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Արևիկ» Մանկապարտեզ</title>
+    <!-- Google Fonts՝ գեղեցիկ և ընթեռնելի տառատեսակի համար -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Ընդհանուր ոճեր */
+        :root {
+            --primary-color: #FFD166; /* Դեղին */
+            --secondary-color: #06D6A0; /* Կանաչ */
+            --accent-color: #EF476F; /* Վարդագույն */
+            --text-color: #2B2D42; /* Մուգ կապույտ/մոխրագույն */
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Գլխամաս (Header) */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: transform 0.3s, background-color 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #d6335c;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFF5D6 0%, #E0F7FA 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .hero h1 span {
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        /* Section General */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .program-card:nth-child(2) { border-top-color: var(--secondary-color); }
+        .program-card:nth-child(3) { border-top-color: var(--accent-color); }
+        .program-card:nth-child(4) { border-top-color: #118AB2; }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Գլխամաս -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">☀️ Արևիկ <span>Մանկապարտեզ</span></a>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Գլխավոր</a></li>
+                <li><a href="#about">Մեր մասին</a></li>
+                <li><a href="#programs">Ծրագրեր</a></li>
+                <li><a href="#gallery">Պատկերասրահ</a></li>
+                <li><a href="#contact">Կապ</a></li>
+                <li><a href="#contact" class="btn">Գրանցվել</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Բարի գալուստ <span>«Արևիկ»</span> մանկապարտեզ</h1>
+        <p>Մենք հոգ ենք տանում ձեր փոքրիկների ապագայի մասին՝ ապահովելով սեր, անվտանգություն և որակյալ կրթություն։</p>
+        <a href="#contact" class="btn">Դառնալ մեր ընտանիքի մաս</a>
+    </section>
+
+    <!-- Մեր մասին -->
+    <section id="about">
+        <h2 class="section-title">Մեր մասին</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <!-- Փոխարինեք ձեր իրական նկարով -->
+                <img src="https://placehold.co/600x400/06D6A0/FFFFFF?text=Մանկապարտեզի+նկար" alt="Մանկապարտեզ">
+            </div>
+            <div class="about-text">
+                <h3>Ինչո՞ւ ընտրել մեզ</h3>
+                <p>«Արևիկ» մանկապարտեզը հիմնադրվել է 2010 թվականին և այս տարիների ընթացքում դարձել է հարյուրավոր երեխաների երկրորդ տունը։</p>
+                <p>Մենք առաջարկում ենք:</p>
+                <ul style="list-style: disc; margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Փորձառու և սիրող մանկավարժներ</li>
+                    <li>Անվտանգ և էկոլոգիապես մաքուր միջավայր</li>
+                    <li>Առողջ և համեղ սնունդ</li>
+                    <li>Զարգացնող խաղեր և միջոցառումներ</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ծրագրեր -->
+    <section id="programs" style="background-color: #FFF;">
+        <h2 class="section-title">Մեր Ծրագրերը</h2>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">🎨</div>
+                <h3>Գեղարվեստ</h3>
+                <p>Երեխաները սովորում են նկարել, քանդակել և զարգացնել իրենց ստեղծագործական միտքը։</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🎵</div>
+                <h3>Երաժշտություն</h3>
+                <p>Երգեր, պարեր և երաժշտական գործիքներ՝ երեխաների ներդաշնակ զարգացման համար։</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🔤</div>
+                <h3>Լեզուների ուսուցում</h3>
+                <p>Հայերեն, անգլերեն և ռուսերեն լեզուների ուսուցում խաղային մեթոդաբանությամբ։</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">⚽</div>
+                <h3>Սպորտ</h3>
+                <p>Առավոտյան մարմնամարզություն, պարապմունքներ բացօթյա հրապարակում և ակտիվ խաղեր։</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Պատկերասրահ -->
+    <section id="gallery">
+        <h2 class="section-title">Պատկերասրահ</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://placehold.co/300x300/FFD166/FFFFFF?text=Նկար+1" alt="Gallery 1"></div>
+            <div class="gallery-item"><img src="https://placehold.co/300x300/EF476F/FFFFFF?text=Նկար+2" alt="Gallery 2"></div>
+            <div class="gallery-item"><img src="https://placehold.co/300x300/06D6A0/FFFFFF?text=Նկար+3" alt="Gallery 3"></div>
+            <div class="gallery-item"><img src="https://placehold.co/300x300/118AB2/FFFFFF?text=Նկար+4" alt="Gallery 4"></div>
+        </div>
+    </section>
+
+    <!-- Կապ -->
+    <section id="contact">
+        <h2 class="section-title">Կապ մեզ հետ</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Կոնտակտային տվյալներ</h3>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <p>ք. Երևան, Աբովյան փողոց, շենք 10</p>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <p>+374 10 123456</p>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <p>info@arevik-kindergarten.am</p>
+                </div>
+                <div class="contact-item">
+                    <span>🕒</span>
+                    <p>Երկուշաբթի - Ուրբաթ: 08:00 - 19:00</p>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Շնորհակալություն: Ձեր հաղորդագրությունը ուղարկված է:');">
+                <input type="text" placeholder="Ձեր անունը" required>
+                <input type="tel" placeholder="Հեռախոսահամար" required>
+                <input type="email" placeholder="Էլ. հասցե">
+                <textarea rows="4" placeholder="Ձեր հաղորդագրությունը" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Ուղարկել</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 «Արևիկ» Մանկապարտեզ: Բոլոր իրավունքները պաշտպանված են:</p>
+    </footer>
+
+    <!-- JavaScript Մենյուի համար -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Փակել մենյուն հղումը սեղմելիս (բջջային տարբերակի համար)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
